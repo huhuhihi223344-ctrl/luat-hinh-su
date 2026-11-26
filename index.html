@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Website ôn tập Luật Hình sự: cấu thành tội phạm, hình thức lỗi, động cơ, mục đích, các giai đoạn thực hiện tội phạm và quiz. Liên hệ góp ý: 2513095@dlu.edu.vn.">
+<meta property="og:title" content="Ôn tập Luật Hình sự">
+<meta property="og:description" content="Không gian học tập và ôn tập kiến thức Luật Hình sự phần chung.">
+<title>Ôn tập Luật Hình sự | Học tập và nghiên cứu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+:root{
+  --navy:#1F3A5F; --navy-deep:#142943; --cream:#F7F3EC; --paper:#FFFDFA;
+  --wine:#8C2F39; --gold:#C7A66A; --ink:#243044; --muted:#687386;
+  --line:#E7DED1; --shadow:0 14px 38px rgba(31,58,95,.09);
+  --radius:18px; --serif:'Lora',Georgia,serif; --sans:'Inter',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75}
+a{color:var(--wine);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.container{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(20,41,67,.97);backdrop-filter:blur(12px);box-shadow:0 5px 20px #14294320}
+.navbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:700;letter-spacing:.02em}
+.brand-mark{width:38px;height:38px;border:1px solid #C7A66A;border-radius:11px;display:grid;place-items:center;color:#E6C98E;font-size:20px}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:#E9EDF3;font-size:14px;font-weight:600}
+.nav-links a.active,.nav-links a:hover{color:#E6C98E}
+.menu-toggle{display:none;background:transparent;color:white;border:1px solid #ffffff55;border-radius:10px;min-width:44px;min-height:44px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#142943 0%,#1F3A5F 60%,#345477 100%);color:white;padding:86px 0 66px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:440px;height:440px;right:-100px;top:-220px}
+.hero:after{width:300px;height:300px;right:110px;top:-155px}
+.hero-inner{position:relative;z-index:1;max-width:780px}
+.eyebrow{color:#E6C98E;text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700}
+h1,h2,h3{font-family:var(--serif);line-height:1.25}
+h1{font-size:clamp(36px,6vw,62px);margin:17px 0 18px;max-width:760px}
+.hero p{font-size:18px;color:#E2E8F0;max-width:700px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 19px;border-radius:10px;border:1px solid transparent;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 9px 22px #0002}
+.btn-primary{background:var(--wine);color:white}
+.btn-outline{border-color:#ffffff80;color:white;background:#ffffff0d}
+.updated{font-size:13px!important;color:#D9E2ED!important;margin-top:28px}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:14px 17px;border-radius:8px;color:#5B4B32;font-size:14px;margin-top:15px}
+section{padding:76px 0}
+.section-head{max-width:720px;margin-bottom:30px}
+.kicker{color:var(--wine);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,40px);color:var(--navy);margin:8px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+.panel,.card,.step-detail,.quiz-card,.source-item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:28px}
+.panel h3{margin-top:0;color:var(--navy);font-size:22px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:#F0E9DE;border-radius:14px;padding:20px}
+.stat strong{display:block;color:var(--wine);font-family:var(--serif);font-size:27px}
+.stat span{font-size:13px;color:var(--muted)}
+.cards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#C7A66A}
+.card-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.card-icon{width:44px;height:44px;border-radius:13px;background:#F1E7E2;color:var(--wine);display:grid;place-items:center;font-size:20px}
+.card h3{font-size:22px;color:var(--navy);margin:0}
+.card p{margin:8px 0;color:var(--muted)}
+.details{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.details summary{color:var(--wine);font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.details-content{font-size:15px}
+.citation{font-size:13px;color:var(--muted);background:#F7F3EC;padding:9px 12px;border-radius:8px;margin-top:12px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:stage}
+.stage-btn{position:relative;min-height:110px;padding:18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--navy);font-weight:700;text-align:left;box-shadow:0 8px 20px #1f3a5f0a}
+.stage-btn:before{counter-increment:stage;content:"0" counter(stage);display:block;color:var(--wine);font-size:12px;letter-spacing:.1em;margin-bottom:8px}
+.stage-btn[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}
+.stage-btn[aria-pressed="true"]:before{color:#E6C98E}
+.step-detail{padding:25px;margin-top:16px;min-height:130px}
+.step-detail h3{margin:0 0 8px;color:var(--navy)}
+.flash-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:start}
+.search-box{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white;margin:10px 0 14px}
+.flashcard{min-height:230px;background:linear-gradient(145deg,#1F3A5F,#142943);border-radius:20px;color:white;padding:28px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s}
+.flashcard:hover{transform:translateY(-3px)}
+.flashcard .small{font-size:12px;color:#E6C98E;letter-spacing:.13em;text-transform:uppercase}
+.flashcard h3{font-size:clamp(23px,3vw,31px);margin:12px 0}
+.flashcard p{color:#E7EDF4;margin:0}
+.flash-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.flash-controls button,.quiz-actions button{min-height:44px;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 14px;color:var(--navy);font-weight:700}
+.flash-count{color:var(--muted);font-size:13px;margin-top:10px}
+.quiz-card{padding:26px}
+.progress{height:7px;background:#EEE7DC;border-radius:20px;overflow:hidden;margin:14px 0 22px}
+.progress span{display:block;height:100%;background:var(--wine);width:0;transition:width .3s}
+.question{font-family:var(--serif);font-size:21px;color:var(--navy);font-weight:600}
+.answers{display:grid;gap:10px;margin:20px 0}
+.answer{display:flex;gap:12px;align-items:flex-start;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:50px;color:var(--ink)}
+.answer:hover{border-color:var(--gold)}
+.answer.correct{border-color:#36835B;background:#EEF8F1}
+.answer.wrong{border-color:var(--wine);background:#FBF0F0}
+.feedback{padding:14px;border-radius:10px;background:#F4EFE7;margin:15px 0}
+.quiz-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sources{display:grid;gap:12px}
+.source-item{padding:18px 20px;display:flex;gap:15px;align-items:flex-start}
+.source-num{font-family:var(--serif);font-size:23px;color:var(--wine);font-weight:700}
+.source-item h3{font-size:17px;margin:0 0 4px;color:var(--navy)}
+.source-item p{margin:0;color:var(--muted);font-size:14px}
+.contact{background:var(--navy);color:white;border-radius:22px;padding:34px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.contact h2{color:white;margin-top:0}
+.contact p{color:#D9E2ED;margin-bottom:0}
+footer{background:var(--navy-deep);color:#D8E0E9;padding:36px 0;font-size:13px}
+footer strong{color:white}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.disclaimer{border-top:1px solid #ffffff25;margin-top:24px;padding-top:20px;color:#D0D8E2}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){
+ .container{width:min(100% - 28px,600px)}
+ .navbar{min-height:64px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--navy-deep);padding:12px 20px 20px;flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}.nav-links a{padding:12px 4px;border-bottom:1px solid #ffffff18}
+ .hero{padding:64px 0 48px}.hero p{font-size:16px}
+ section{padding:58px 0}
+ .intro-grid,.flash-layout{grid-template-columns:1fr}
+ .cards-grid{grid-template-columns:1fr}
+ .timeline{grid-template-columns:1fr 1fr}
+ .contact{align-items:flex-start;flex-direction:column;padding:26px}
+ .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){.timeline{grid-template-columns:1fr}.hero-actions .btn{width:100%}.panel{padding:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media print{
+ body{background:white;color:#111;font-size:12pt}
+ header,.hero-actions,.flash-controls,.quiz-actions,.menu-toggle{display:none!important}
+ .hero{background:white;color:#111;padding:20px 0}.hero p,.updated{color:#333!important}
+ section{padding:24px 0;break-inside:avoid}
+ .panel,.card,.step-detail,.quiz-card,.source-item{box-shadow:none;border:1px solid #bbb}
+ details:not([open])>*:not(summary){display:block!important}
+ .reveal{opacity:1;transform:none}
+ a{color:#111;text-decoration:underline}
+ footer{background:white;color:#111;border-top:1px solid #aaa}
+ footer strong,.contact h2{color:#111}
+ .contact{background:white;color:#111;border:1px solid #aaa}
+}
+
+/* ===== GIAO DIỆN NÂNG CẤP: TÔNG PHÁP ĐIỂN SANG TRỌNG ===== */
+:root{
+ --navy:#102A43; --navy-deep:#081B2C; --cream:#F6F0E5; --paper:#FFFCF6;
+ --wine:#8B2635; --gold:#D6AD60; --ink:#1C2B39; --muted:#667789;
+ --line:#E6D9C4; --shadow:0 16px 42px rgba(16,42,67,.12);
+ --radius:20px;
+}
+body{background:linear-gradient(180deg,#F8F3E9 0%,#F2EBDD 100%);}
+header{background:rgba(8,27,44,.96);border-bottom:1px solid rgba(214,173,96,.35)}
+.brand-mark{background:linear-gradient(145deg,#D6AD60,#A77A35);color:#102A43;border:0;box-shadow:0 5px 18px #d6ad6040}
+.nav-links a{transition:color .25s,transform .25s}
+.nav-links a:hover{transform:translateY(-2px);color:#F0D79F}
+.hero{
+ background:
+   linear-gradient(115deg,rgba(8,27,44,.98),rgba(16,42,67,.94) 58%,rgba(20,66,78,.91)),
+   url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNFMkMyN0EiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjUwIDY1djMzME0xNjUgMzk1aDE3ME0yMDUgNDM1aDkwTTEyNSAxMzVoMjUwTTI1MCA5NWwtMTI1IDQwbTEyNS00MCAxMjUgNDBNMTI1IDEzNSA3MCAyNTBtNTUtMTE1IDU1IDExNU0zNzUgMTM1bC01NSAxMTVtNTUtMTE1IDU1IDExNU02NSAyNTBjMTIgNDIgOTggNDIgMTIwIDBNMzE1IDI1MGMxMiA0MiA5OCA0MiAxMjAgME0yMDUgMzk1aDkwIi8+PHBhdGggZD0iTTIxNSA4NWg3ME0yMjUgNjVoNTAiLz48L3N2Zz4=');
+ background-size:cover, min(62vw,650px);
+ background-position:center,right 7% center;
+ background-repeat:no-repeat;
+}
+.hero:before{border-color:#D6AD6024;box-shadow:0 0 0 35px #ffffff06,0 0 0 70px #ffffff04}
+.hero:after{border-color:#D6AD6020}
+.hero-inner:after{
+ content:"";position:absolute;right:1%;top:0;width:min(42%,420px);aspect-ratio:1;
+ background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNFMkMyN0EiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjUwIDY1djMzME0xNjUgMzk1aDE3ME0yMDUgNDM1aDkwTTEyNSAxMzVoMjUwTTI1MCA5NWwtMTI1IDQwbTEyNS00MCAxMjUgNDBNMTI1IDEzNSA3MCAyNTBtNTUtMTE1IDU1IDExNU0zNzUgMTM1bC01NSAxMTVtNTUtMTE1IDU1IDExNU02NSAyNTBjMTIgNDIgOTggNDIgMTIwIDBNMzE1IDI1MGMxMiA0MiA5OCA0MiAxMjAgME0yMDUgMzk1aDkwIi8+PHBhdGggZD0iTTIxNSA4NWg3ME0yMjUgNjVoNTAiLz48L3N2Zz4=');background-repeat:no-repeat;background-position:center;background-size:contain;
+ opacity:.10;pointer-events:none;filter:drop-shadow(0 0 12px #D6AD60);
+}
+.eyebrow,.kicker{color:#A77A35}
+.btn-primary{background:linear-gradient(135deg,#9B2D3D,#6E1D2B);box-shadow:0 8px 22px #8B263533}
+.btn-primary:hover{box-shadow:0 12px 28px #8B263555}
+.btn-outline{border-color:#D6AD60;color:#F4E7C9}
+.notice{background:linear-gradient(110deg,#FFF8E9,#F7EBD5);border-left-color:#B78A43;box-shadow:0 8px 24px #4B35100C}
+.panel,.card,.step-detail,.quiz-card,.source-item{border-color:#E5D7C0;box-shadow:0 12px 32px rgba(16,42,67,.075)}
+.card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#D6AD60,#8B2635);transform:scaleY(0);transform-origin:bottom;transition:transform .35s}
+.card:hover,.card:focus-within{transform:translateY(-7px) scale(1.012);box-shadow:0 22px 42px rgba(16,42,67,.15);border-color:#C9A45E}
+.card:hover:before,.card:focus-within:before{transform:scaleY(1)}
+.card-icon{background:linear-gradient(145deg,#F7EAD0,#F1DCC0);color:#8B2635;box-shadow:inset 0 0 0 1px #D6AD6040}
+.details[open]{animation:detailReveal .38s ease both}
+.details[open] summary{color:#8B2635}
+.details-content{animation:contentRise .35s ease both}
+.citation{background:#F5EFE4;border-left:3px solid #D6AD60}
+.stage-btn{transition:transform .25s,background .3s,color .3s,box-shadow .3s,border-color .3s}
+.stage-btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px #102A4320;border-color:#D6AD60}
+.stage-btn[aria-pressed="true"]{background:linear-gradient(145deg,#102A43,#17445A);box-shadow:0 12px 28px #102A4340;border-color:#D6AD60;transform:translateY(-3px)}
+.step-detail{animation:detailReveal .4s ease both;border-top:4px solid #D6AD60}
+.flashcard{position:relative;overflow:hidden;transform-style:preserve-3d;background:linear-gradient(135deg,#102A43,#123D50 68%,#1B5360);border:1px solid #D6AD6070;box-shadow:0 20px 45px #102A4330;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.flashcard:before{content:"";position:absolute;inset:0;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNFMkMyN0EiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjUwIDY1djMzME0xNjUgMzk1aDE3ME0yMDUgNDM1aDkwTTEyNSAxMzVoMjUwTTI1MCA5NWwtMTI1IDQwbTEyNS00MCAxMjUgNDBNMTI1IDEzNSA3MCAyNTBtNTUtMTE1IDU1IDExNU0zNzUgMTM1bC01NSAxMTVtNTUtMTE1IDU1IDExNU02NSAyNTBjMTIgNDIgOTggNDIgMTIwIDBNMzE1IDI1MGMxMiA0MiA5OCA0MiAxMjAgME0yMDUgMzk1aDkwIi8+PHBhdGggZD0iTTIxNSA4NWg3ME0yMjUgNjVoNTAiLz48L3N2Zz4=');background-size:230px;background-position:right -45px bottom -65px;background-repeat:no-repeat;opacity:.12;pointer-events:none}
+.flashcard:after{content:"";position:absolute;left:-70%;top:-30%;width:55%;height:160%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff20,transparent);transition:left .75s;pointer-events:none}
+.flashcard:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:0 28px 55px #102A4340}
+.flashcard:hover:after{left:130%}
+.flashcard.is-flipping{animation:cardFlip .55s cubic-bezier(.2,.75,.25,1)}
+.flashcard h3,.flashcard p,.flashcard .small{position:relative;z-index:1}
+.flashcard .small{color:#E6C77F}
+.flash-controls button{transition:transform .2s,background .2s,border-color .2s}
+.flash-controls button:hover,.quiz-actions button:hover{transform:translateY(-2px);background:#F6EBD7;border-color:#D6AD60}
+.answer{transition:transform .22s,border-color .22s,box-shadow .22s,background .22s}
+.answer:hover:not(:disabled){transform:translateX(5px);border-color:#C6A052;box-shadow:0 6px 18px #102A4310}
+.answer.correct{border-color:#2F805B;box-shadow:inset 4px 0 #2F805B}
+.answer.wrong{border-color:#9B2D3D;box-shadow:inset 4px 0 #9B2D3D}
+.feedback{border-left:4px solid #D6AD60;animation:contentRise .35s ease both}
+.progress span{background:linear-gradient(90deg,#8B2635,#D6AD60)}
+.source-item{transition:transform .25s,border-color .25s}
+.source-item:hover{transform:translateX(5px);border-color:#D6AD60}
+.source-num{color:#9B2D3D}
+.contact{background:radial-gradient(circle at 85% 20%,#2A6170 0,transparent 34%),linear-gradient(120deg,#081B2C,#102A43);border:1px solid #D6AD6055;box-shadow:0 18px 40px #102A4325}
+footer{background:linear-gradient(120deg,#081B2C,#102A43)}
+@keyframes cardFlip{0%{transform:perspective(900px) rotateY(0) scale(1)}45%{transform:perspective(900px) rotateY(88deg) scale(.96)}100%{transform:perspective(900px) rotateY(0) scale(1)}}
+@keyframes detailReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes contentRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .hero{background-size:cover,360px;background-position:center,right -100px center}
+ .hero-inner:after{width:210px;right:-35px;top:10px;opacity:.07}
+ .card:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){.flashcard.is-flipping,.details[open],.details-content,.step-detail,.feedback{animation:none!important}}
+@media print{.hero-inner:after{display:none}}
+
+
+/* ===== BỔ SUNG CHIỀU SÂU NỀN + CÁC ĐIỂM NHẤN HỌC TẬP ===== */
+body{
+ background:
+  radial-gradient(ellipse at 8% 18%,rgba(214,173,96,.12),transparent 27rem),
+  radial-gradient(ellipse at 94% 42%,rgba(16,42,67,.055),transparent 30rem),
+  repeating-linear-gradient(135deg,rgba(16,42,67,.018) 0 1px,transparent 1px 14px),
+  linear-gradient(180deg,#F8F3E9 0%,#F0E7D8 100%);
+}
+main{position:relative;isolation:isolate;overflow:hidden}
+main:before,main:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(167,122,53,.17);
+ width:300px;height:300px;border-radius:50%;
+}
+main:before{top:520px;left:-205px;box-shadow:0 0 0 22px rgba(167,122,53,.025),0 0 0 46px rgba(167,122,53,.02)}
+main:after{top:2050px;right:-220px;width:360px;height:360px;box-shadow:0 0 0 24px rgba(16,42,67,.025),0 0 0 50px rgba(16,42,67,.018)}
+section:not(.hero){position:relative}
+section:not(.hero):after{
+ content:"§";position:absolute;right:max(22px,calc((100vw - 1120px)/2 - 8px));top:36px;
+ font-family:Georgia,serif;font-size:clamp(72px,9vw,128px);line-height:1;
+ color:rgba(167,122,53,.055);pointer-events:none;user-select:none;
+}
+section#loi,section#giai-doan,section#quiz{
+ background:
+  radial-gradient(circle at 90% 12%,rgba(214,173,96,.13),transparent 260px),
+  linear-gradient(135deg,#EEE5D6,#F5EEDF)!important;
+ border-top:1px solid rgba(167,122,53,.13);
+ border-bottom:1px solid rgba(167,122,53,.13);
+}
+section#cau-thanh,section#dong-co,section#thuat-ngu,section#nguon{
+ background:linear-gradient(110deg,rgba(255,252,246,.22),rgba(255,252,246,.58));
+}
+.study-strip-section{padding-top:0!important;padding-bottom:58px!important}
+.study-strip{
+ display:grid;grid-template-columns:1.05fr repeat(3,1fr);gap:0;overflow:hidden;
+ border:1px solid rgba(167,122,53,.35);border-radius:22px;
+ background:linear-gradient(115deg,#102A43,#173D55 72%,#204B59);
+ box-shadow:0 18px 42px rgba(16,42,67,.16);color:#F8F1E4;
+}
+.study-strip-heading,.study-tip{padding:25px 23px;position:relative}
+.study-strip-heading{background:rgba(5,22,36,.32)}
+.study-strip-heading h2{font-size:24px;color:#F7E8C5;margin:8px 0}
+.study-strip-heading p,.study-tip p{font-size:13px;color:#D9E1E8;line-height:1.65;margin:0}
+.study-strip .kicker{color:#E2BD75}
+.study-tip{display:flex;gap:13px;align-items:flex-start;border-left:1px solid rgba(214,173,96,.23);transition:background .25s}
+.study-tip:hover{background:rgba(255,255,255,.07)}
+.tip-mark{flex:0 0 34px;height:34px;display:grid;place-items:center;border:1px solid #D6AD60;border-radius:50%;color:#E6C77F;font:700 12px var(--sans)}
+.study-tip h3{font-size:16px;color:#F5E7C9;margin:3px 0 8px}
+.section-head{position:relative}
+.section-head:after{content:"";display:block;width:66px;height:3px;margin-top:18px;background:linear-gradient(90deg,#8B2635,#D6AD60);border-radius:4px}
+.panel{background:linear-gradient(145deg,#FFFCF6,#F8F0E3)}
+.stat{background:linear-gradient(145deg,#F4E8D2,#EDE0CB);border:1px solid rgba(167,122,53,.16)}
+.card,.source-item,.quiz-card,.step-detail{background:linear-gradient(145deg,#FFFCF7,#F8F1E6)}
+.notice{position:relative}
+.notice:after{content:"⚖";float:right;font-size:25px;line-height:1;color:#B78A43;opacity:.65;margin-left:12px}
+@media(max-width:900px){
+ .study-strip{grid-template-columns:1fr 1fr}
+ .study-strip-heading{grid-column:1/-1}
+ .study-tip:nth-of-type(2){border-left:0}
+}
+@media(max-width:600px){
+ .study-strip{grid-template-columns:1fr}
+ .study-tip,.study-tip:nth-of-type(2){border-left:0;border-top:1px solid rgba(214,173,96,.23)}
+ .study-strip-heading,.study-tip{padding:20px}
+ section:not(.hero):after{right:12px;top:24px;font-size:74px}
+}
+@media print{
+ body{background:white!important}
+ main:before,main:after,section:not(.hero):after{display:none}
+ .study-strip{background:white;color:#111;border:1px solid #aaa;box-shadow:none}
+ .study-strip-heading{background:white}
+ .study-strip-heading h2,.study-tip h3,.study-strip-heading p,.study-tip p{color:#111}
+}
+
+
+/* ===== HIỆU ỨNG 3D TILT THEO CHUYỂN ĐỘNG CHUỘT ===== */
+.tilt-3d{
+ transform-style:preserve-3d;
+ will-change:transform;
+ transition:transform .18s ease-out,box-shadow .22s ease-out;
+ position:relative;
+}
+.tilt-3d:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 42%,rgba(214,173,96,.10));
+ opacity:0;transition:opacity .22s ease-out;z-index:1;
+}
+.tilt-3d:hover:before{opacity:1}
+.tilt-3d .tilt-content{transform:translateZ(22px)}
+@media(hover:hover) and (pointer:fine){
+ .tilt-3d:hover{box-shadow:0 24px 48px rgba(16,42,67,.19),0 5px 14px rgba(167,122,53,.12)}
+}
+@media(hover:none), (prefers-reduced-motion:reduce){
+ .tilt-3d{transform:none!important;transition:box-shadow .2s ease}
+ .tilt-3d:before{display:none}
+ .tilt-3d .tilt-content{transform:none}
+}
+
+/* ===== MÀU CHỦ ĐẠO (XANH NAVY) HÒA VÀO MÀU NỀN ===== */
+:root{
+ --navy-tint-1:#E3EAF2; --navy-tint-2:#D5DFEB; --navy-tint-3:#C5D3E3;
+}
+body{
+ background:
+  radial-gradient(ellipse at 6% 10%,rgba(16,42,67,.20),transparent 34rem),
+  radial-gradient(ellipse at 96% 38%,rgba(23,61,85,.17),transparent 36rem),
+  radial-gradient(ellipse at 10% 78%,rgba(16,42,67,.14),transparent 32rem),
+  radial-gradient(ellipse at 88% 4%,rgba(214,173,96,.10),transparent 24rem),
+  repeating-linear-gradient(135deg,rgba(16,42,67,.022) 0 1px,transparent 1px 14px),
+  linear-gradient(180deg,#E7EDF4 0%,#DCE5EF 45%,#E4EAF1 100%);
+ background-attachment:fixed,fixed,fixed,fixed,scroll,scroll;
+}
+section#cau-thanh,section#dong-co,section#thuat-ngu,section#nguon{
+ background:linear-gradient(110deg,rgba(214,225,238,.35),rgba(231,237,244,.65));
+}
+section#loi,section#giai-doan,section#quiz{
+ background:
+  radial-gradient(circle at 90% 12%,rgba(214,173,96,.14),transparent 260px),
+  radial-gradient(circle at 8% 90%,rgba(16,42,67,.16),transparent 320px),
+  linear-gradient(135deg,var(--navy-tint-3),var(--navy-tint-1))!important;
+ border-top:1px solid rgba(16,42,67,.16);
+ border-bottom:1px solid rgba(16,42,67,.16);
+}
+section:not(.hero):after{color:rgba(16,42,67,.07)}
+main:before,main:after{border-color:rgba(16,42,67,.20)}
+.card,.source-item,.quiz-card,.step-detail{background:linear-gradient(145deg,#FFFFFF,#F3F6FA)}
+.panel{background:linear-gradient(145deg,#FFFFFF,#EEF3F8)}
+.stat{background:linear-gradient(145deg,#E4ECF5,#D8E3F0);border:1px solid rgba(16,42,67,.14)}
+.citation{background:#EDF2F8}
+.feedback{background:#EAF0F7}
+.progress{background:#D3DEEA}
+@media print{
+ body{background:white!important}
+ section,section#loi,section#giai-doan,section#quiz,section#cau-thanh,section#dong-co,section#thuat-ngu,section#nguon{background:none!important;border:0}
+}
+
+/* ===== ĐỔI MÀU CHỦ ĐẠO SANG XANH NAVY + HÌNH CÁN CÂN ẨN TRONG NỀN + HIỆU ỨNG ===== */
+:root{
+ --wine:#1D3F6E; --navy-accent:#1D3F6E; --navy-bright:#2C5D9B;
+ --scale-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%231F3A5F' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='200' cy='200' r='192' stroke='%23C7A66A' stroke-width='2' stroke-dasharray='3 9'/%3E%3Ccircle cx='200' cy='200' r='176' stroke-width='1.5'/%3E%3Ccircle cx='200' cy='84' r='11'/%3E%3Cpath d='M200 95V352'/%3E%3Cpath d='M52 124Q200 96 348 124'/%3E%3Cpath d='M65 122L20 250M65 122L110 250M15 250H115Q65 314 15 250Z'/%3E%3Cpath d='M335 122L290 250M335 122L380 250M285 250H385Q335 314 285 250Z'/%3E%3Cpath d='M150 352H250V372H150ZM122 372H278'/%3E%3Ccircle cx='65' cy='122' r='5' fill='%23C7A66A' stroke='none'/%3E%3Ccircle cx='335' cy='122' r='5' fill='%23C7A66A' stroke='none'/%3E%3Ccircle cx='200' cy='110' r='6' fill='%23C7A66A' stroke='none'/%3E%3C/svg%3E");
+}
+a{color:var(--navy-bright)}
+.kicker,.stat strong,.details summary,#quizScore{color:var(--navy-accent)}
+.card-icon{background:linear-gradient(145deg,#E4ECF6,#D2DFEE);color:var(--navy-accent);box-shadow:inset 0 0 0 1px rgba(29,63,110,.22)}
+.card:before{background:linear-gradient(#D6AD60,#1D3F6E)}
+.section-head:after{background:linear-gradient(90deg,#1D3F6E,#D6AD60,#1D3F6E);background-size:200% 100%;animation:navyShimmer 5s linear infinite}
+.progress span{background:linear-gradient(90deg,#1D3F6E,#2C5D9B,#D6AD60);background-size:200% 100%;animation:navyShimmer 4s linear infinite}
+.btn-primary{position:relative;overflow:hidden;background:linear-gradient(135deg,#E6C98E,#C7A66A);color:#102A43;box-shadow:0 8px 22px rgba(214,173,96,.35)}
+.btn-primary:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);transition:left .6s}
+.btn-primary:hover:after{left:130%}
+.answer.wrong{border-color:#B3362F;background:#FBEFEE}
+.answer:hover:not(:disabled){border-color:var(--navy-bright);box-shadow:0 8px 20px rgba(29,63,110,.14)}
+.flash-controls button:hover,.quiz-actions button:hover{background:#E3ECF6;border-color:var(--navy-bright)}
+.card:hover{border-color:var(--navy-bright)}
+.nav-links a{position:relative}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:#E6C98E;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav-links a:hover:after,.nav-links a.active:after{transform:scaleX(1)}
+
+/* Nền: các vùng đậm trở nên trong suốt để hình cán cân hiện lên phía sau */
+section#loi,section#giai-doan,section#quiz{
+ background:
+  radial-gradient(circle at 90% 12%,rgba(214,173,96,.12),transparent 260px),
+  linear-gradient(135deg,rgba(197,211,227,.55),rgba(227,234,242,.40))!important;
+}
+
+/* Hình cán cân công lý ẩn trong nền (cố định khi cuộn, trôi nhẹ) */
+body::before{
+ content:"";position:fixed;z-index:-1;pointer-events:none;
+ width:min(78vw,700px);aspect-ratio:1;right:max(-6vw,-60px);top:50%;margin-top:calc(min(78vw,700px)/-2);
+ background:var(--scale-img) center/contain no-repeat;
+ opacity:.11;filter:drop-shadow(0 0 24px rgba(29,63,110,.25));
+ animation:scaleFloat 14s ease-in-out infinite;
+}
+/* Các đốm sáng navy trôi chậm */
+body::after{
+ content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(circle at 18% 30%,rgba(44,93,155,.16),transparent 22rem),
+  radial-gradient(circle at 82% 70%,rgba(16,42,67,.16),transparent 26rem),
+  radial-gradient(circle at 55% 12%,rgba(214,173,96,.10),transparent 18rem);
+ animation:orbDrift 24s ease-in-out infinite alternate;
+}
+@keyframes scaleFloat{
+ 0%,100%{transform:translateY(0) rotate(-2.2deg)}
+ 50%{transform:translateY(-16px) rotate(2.2deg)}
+}
+@keyframes orbDrift{
+ 0%{transform:translate3d(-2%,-1%,0) scale(1)}
+ 100%{transform:translate3d(3%,2%,0) scale(1.08)}
+}
+@keyframes navyShimmer{to{background-position:200% 0}}
+@media(max-width:700px){body::before{opacity:.09;right:-25vw}}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after,.section-head:after,.progress span{animation:none}
+ .btn-primary:after{display:none}
+}
+@media print{
+ body::before,body::after{display:none}
+ .btn-primary{background:white;color:#111;box-shadow:none}
+}
+
+/* ===== HỆ THỐNG CHUYỂN ĐỘNG (áp dụng nguyên tắc của Emil Kowalski) =====
+   - Vào màn hình dùng ease-out mạnh, không dùng ease-in
+   - Phản hồi UI dưới 300ms; chỉ animate transform và opacity
+   - Nhấn nút co nhẹ (scale .97); hover chỉ trên thiết bị có chuột
+   - Vào lần lượt (stagger) ngắn, không chồng nhiều hiệu ứng liên tục
+   - Bóng đổ nửa trong suốt thay cho viền cứng */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}
+.section-head p,.card p,.panel p{text-wrap:pretty}
+.stat strong,#quizScore,#quizCounter,#flashCount{font-variant-numeric:tabular-nums}
+
+/* Hiện dần khi cuộn: nhẹ, có thứ tự */
+main .reveal{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out),box-shadow .25s var(--ease-out),border-color .25s var(--ease-out)}
+main .reveal.visible{opacity:1;transform:none;transition-delay:var(--d,0ms)}
+main .reveal.visible.tilt-3d{transition:opacity .45s var(--ease-out),transform .2s var(--ease-out),box-shadow .25s var(--ease-out),border-color .25s var(--ease-out);transition-delay:var(--d,0ms)}
+
+/* Một khoảnh khắc mở đầu duy nhất: phần đầu trang vào lần lượt */
+.hero-inner>*{animation:heroIn .6s var(--ease-out) both}
+.hero-inner>*:nth-child(2){animation-delay:70ms}
+.hero-inner>*:nth-child(3){animation-delay:140ms}
+.hero-inner>*:nth-child(4){animation-delay:210ms}
+.hero-inner>*:nth-child(5){animation-delay:280ms}
+.hero-inner>*:nth-child(n+6){animation-delay:340ms}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Bỏ các hiệu ứng chạy vô hạn gây phân tâm; giữ nền chuyển động rất chậm */
+.section-head:after{animation:none;background:linear-gradient(90deg,#1D3F6E,#D6AD60)}
+.progress span{animation:none;background:linear-gradient(90deg,#1D3F6E,#2C5D9B,#D6AD60);transition:width .4s var(--ease-out)}
+body::before{animation:scaleFloat 20s ease-in-out infinite}
+@keyframes scaleFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+
+/* Phản hồi khi nhấn */
+.btn,.stage-btn,.answer,.flash-controls button,.quiz-actions button,.menu-toggle{transition-property:transform,box-shadow,background-color,border-color,color;transition-duration:.16s;transition-timing-function:var(--ease-out)}
+.btn:active,.stage-btn:active,.answer:active:not(:disabled),.flash-controls button:active,.quiz-actions button:active,.menu-toggle:active{transform:scale(.97)}
+.stage-btn[aria-pressed="true"]{transform:none}
+.flashcard:active{transform:scale(.985)}
+
+/* Hover chỉ có tác dụng trên thiết bị có chuột */
+@media(hover:none){
+ .btn:hover,.flash-controls button:hover,.quiz-actions button:hover,.answer:hover,.stage-btn:hover{transform:none;box-shadow:none}
+ .card:hover{transform:none}
+}
+
+/* Bóng đổ nửa trong suốt thay cho viền cứng */
+.card,.source-item,.quiz-card,.step-detail,.panel{
+ border-color:transparent;
+ box-shadow:0 0 0 1px rgba(16,42,67,.07),0 1px 2px rgba(16,42,67,.05),0 12px 32px rgba(16,42,67,.08);
+}
+
+/* Phản hồi quiz */
+.answer.correct{animation:answerPop .28s var(--ease-out)}
+.answer.wrong{animation:answerShake .3s var(--ease-out)}
+@keyframes answerPop{from{transform:scale(.985)}to{transform:none}}
+@keyframes answerShake{20%{transform:translateX(-4px)}50%{transform:translateX(3px)}80%{transform:translateX(-2px)}100%{transform:none}}
+.feedback{animation:contentRise .28s var(--ease-out) both}
+.step-detail{animation:detailReveal .28s var(--ease-out) both}
+.details[open]{animation:detailReveal .25s var(--ease-out) both}
+.details-content{animation:contentRise .25s var(--ease-out) both}
+
+/* Lật thẻ ghi nhớ: nhanh hơn, nội dung đổi đúng lúc thẻ ở giữa */
+.flashcard.is-flipping{animation:cardFlip .3s var(--ease-in-out)}
+@keyframes cardFlip{0%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(88deg) scale(.97)}100%{transform:perspective(900px) rotateY(0)}}
+
+/* Menu di động mở ra từ phía trên */
+.nav-links.open{animation:navDrop .2s var(--ease-out);transform-origin:top center}
+@keyframes navDrop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .hero-inner>*,.answer.correct,.answer.wrong,.nav-links.open{animation:none!important}
+ main .reveal{opacity:1;transform:none}
+}
+
+
+/* ===== Liên hệ / email (cập nhật) ===== */
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px}
+.contact .btn-outline{border-color:#D6AD60;color:#F4E7C9}
+.mail-link{color:#E6C98E;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.mail-link:hover{color:#F4E7C9}
+@media(max-width:600px){.contact-actions{width:100%}.contact-actions .btn{width:100%}}
+@media print{.mail-link{color:#111}.contact-actions{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container navbar">
+  <a class="brand" href="#top" aria-label="Về đầu trang"><span class="brand-mark">§</span><span>LUẬT HÌNH SỰ<br><small style="font-weight:400;color:#C8D3E0">Góc học tập</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+   <a href="#gioi-thieu">Giới thiệu</a><a href="#cau-thanh">Cấu thành tội phạm</a><a href="#giai-doan">Giai đoạn</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#quiz">Quiz</a><a href="#nguon">Nguồn</a><a href="#lien-he">Liên hệ</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="container hero-inner">
+  <div class="eyebrow">Không gian học tập · Luật hình sự</div>
+  <h1>Ôn tập Luật Hình sự<br>Phần chung</h1>
+  <p>Hệ thống hóa kiến thức về cấu thành tội phạm, các hình thức lỗi, động cơ – mục đích và các giai đoạn thực hiện tội phạm qua nội dung tóm tắt, thẻ ghi nhớ và câu hỏi ôn tập.</p>
+  <div class="hero-actions"><a class="btn btn-primary" href="#cau-thanh">Bắt đầu học tập&nbsp; →</a><a class="btn btn-outline" href="#nguon">Xem nguồn tham khảo</a></div>
+  <p class="updated">Pháp luật cập nhật đến ngày: [CẦN XÁC MINH – nhóm điền ngày đối chiếu gần nhất]</p>
+  <div class="notice">Lưu ý: Nội dung chỉ phục vụ mục đích học tập và nghiên cứu, không phải tư vấn pháp lý. Vui lòng đối chiếu văn bản chính thức trước khi sử dụng.</div>
+ </div>
+</section>
+
+<section id="gioi-thieu">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">01 · Giới thiệu</div><h2>Học có hệ thống, nhớ có trọng tâm</h2><p>Trang học tập được xây dựng từ tài liệu Word về lý thuyết, flashcard và quiz; bố cục và chức năng được triển khai theo yêu cầu trong tài liệu hướng dẫn PDF.</p></div>
+  <div class="intro-grid">
+   <article class="panel reveal"><h3>Phạm vi nội dung</h3><p>Trang tập trung vào bốn yếu tố cấu thành tội phạm; lỗi cố ý, lỗi vô ý và hỗn hợp lỗi; động cơ, mục đích phạm tội; các giai đoạn thực hiện tội phạm.</p><p>Ví dụ minh họa được trình bày theo ký hiệu A, B và chỉ nhằm hỗ trợ học tập.</p></article>
+   <div class="stat-grid reveal"><div class="stat"><strong>04</strong><span>Yếu tố cấu thành</span></div><div class="stat"><strong>04</strong><span>Hình thức lỗi cơ bản</span></div><div class="stat"><strong>04</strong><span>Giai đoạn / trường hợp</span></div><div class="stat"><strong>30</strong><span>Thẻ ghi nhớ</span></div></div>
+  </div>
+ </div>
+</section>
+
+
+<section class="study-strip-section" aria-label="Gợi ý học tập nhanh">
+ <div class="container">
+  <div class="study-strip reveal">
+   <div class="study-strip-heading">
+    <span class="kicker">Góc học tập</span>
+    <h2>Học nhanh – nhớ đúng trọng tâm</h2>
+    <p>Ba gợi ý nhỏ để tận dụng nội dung trên trang hiệu quả hơn.</p>
+   </div>
+   <article class="study-tip"><span class="tip-mark">01</span><div><h3>Đi từ tổng thể đến chi tiết</h3><p>Nắm đủ bốn yếu tố cấu thành trước, sau đó mở từng thẻ để học dấu hiệu và ví dụ.</p></div></article>
+   <article class="study-tip"><span class="tip-mark">02</span><div><h3>Học lỗi bằng từ khóa</h3><p>Đặt cạnh nhau các cụm “mong muốn”, “để mặc”, “tin có thể ngăn ngừa” và “phải, có thể thấy trước”.</p></div></article>
+   <article class="study-tip"><span class="tip-mark">03</span><div><h3>Tự kiểm tra sau mỗi phần</h3><p>Thử lật flashcard mà chưa xem đáp án, rồi làm quiz để nhận ra phần cần ôn lại.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="cau-thanh">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">02 · Kiến thức nền tảng</div><h2>Bốn yếu tố cấu thành tội phạm</h2><p>Bốn yếu tố có quan hệ mật thiết với nhau, không tách rời nhưng có thể được nghiên cứu độc lập.</p></div>
+  <article class="panel reveal" style="margin-bottom:18px"><h3>Khái niệm tội phạm</h3><p>Xét về mặt bản chất, nội dung chính trị xã hội và nội dung pháp lý, tội phạm là một hiện tượng mang tính giai cấp, tính lịch sử, được đặc trưng bởi tính nguy hiểm cho xã hội và tính trái pháp luật hình sự.</p><p>Xét về mặt cấu trúc, tội phạm được hợp thành bởi các yếu tố có quan hệ mật thiết với nhau, không tách rời nhau, nhưng có thể phân chia bằng tư duy và cho phép nghiên cứu độc lập với nhau.</p><div class="citation">Căn cứ học thuật: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div></article>
+  <div class="cards-grid" id="elementCards">
+   <article class="card reveal"><div class="card-top"><div class="card-icon">♙</div><h3>Chủ thể</h3></div><p>Con người cụ thể có năng lực trách nhiệm hình sự và đạt đến độ tuổi luật định đã thực hiện hành vi phạm tội.</p><details class="details"><summary>Xem dấu hiệu và ví dụ</summary><div class="details-content"><p><b>Dấu hiệu:</b> Có năng lực trách nhiệm hình sự, đạt độ tuổi luật định; có thể có dấu hiệu của chủ thể đặc biệt.</p><p><b>Ví dụ trong tài liệu:</b> Người từ đủ 16 tuổi trở lên có thể phải chịu trách nhiệm hình sự về mọi tội phạm.</p><p><b>Ghi nhớ:</b> Không có chủ thể thì không có tội phạm.</p></div></details><div class="citation">Căn cứ học thuật: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div></article>
+   <article class="card reveal"><div class="card-top"><div class="card-icon">⚖</div><h3>Khách thể</h3></div><p>Những quan hệ xã hội bị tội phạm xâm hại hoặc đe dọa gây thiệt hại, được Luật hình sự bảo vệ.</p><details class="details"><summary>Xem dấu hiệu và ví dụ</summary><div class="details-content"><p><b>Dấu hiệu:</b> Có quan hệ xã hội được Luật hình sự bảo vệ bị xâm hại hoặc đe dọa gây thiệt hại.</p><p><b>Ví dụ trong tài liệu:</b> Khách thể của tội giết người là quyền sống của con người.</p><p><b>Ghi nhớ:</b> Không có sự xâm hại quan hệ xã hội được bảo vệ thì không có tội phạm.</p></div></details><div class="citation">Căn cứ học thuật: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div></article>
+   <article class="card reveal"><div class="card-top"><div class="card-icon">◉</div><h3>Mặt chủ quan</h3></div><p>Những biểu hiện tâm lý bên trong của tội phạm, bao gồm lỗi, động cơ và mục đích phạm tội.</p><details class="details"><summary>Xem dấu hiệu và ví dụ</summary><div class="details-content"><p><b>Dấu hiệu:</b> Lỗi là yếu tố bắt buộc; động cơ và mục đích được xem xét theo hình thức lỗi và trường hợp cụ thể.</p><p><b>Ví dụ trong tài liệu:</b> Người phạm tội giết người có thể có động cơ là trả thù cá nhân.</p></div></details><div class="citation">Căn cứ học thuật: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div></article>
+   <article class="card reveal"><div class="card-top"><div class="card-icon">⌁</div><h3>Mặt khách quan</h3></div><p>Những biểu hiện bên ngoài của tội phạm: hành vi, hậu quả, quan hệ nhân quả và các dấu hiệu khác.</p><details class="details"><summary>Xem dấu hiệu và ví dụ</summary><div class="details-content"><p><b>Dấu hiệu:</b> Hành vi nguy hiểm cho xã hội; hậu quả; mối quan hệ nhân quả; công cụ, phương tiện, thời gian, địa điểm, hoàn cảnh thực hiện.</p><p><b>Ví dụ trong tài liệu:</b> A dùng dao đâm B nhiều nhát; B tử vong do vết thương; hành vi đâm trực tiếp gây ra cái chết.</p><p><b>Ghi nhớ:</b> Không có mặt khách quan thì không có các yếu tố khác và do đó cũng không có tội phạm.</p></div></details><div class="citation">Căn cứ học thuật: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div></article>
+  </div>
+ </div>
+</section>
+
+<section id="loi" style="background:#F0E9DE">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">03 · Mặt chủ quan</div><h2>Các hình thức lỗi</h2><p>Phân biệt dựa trên nhận thức của người thực hiện hành vi và thái độ ý chí đối với hậu quả.</p></div>
+  <div class="cards-grid">
+   <article class="card reveal"><h3>Lỗi cố ý trực tiếp</h3><p>Nhận thức rõ hành vi nguy hiểm cho xã hội, thấy trước hậu quả và mong muốn hậu quả xảy ra.</p><div class="citation">Từ khóa: thấy trước + mong muốn.</div></article>
+   <article class="card reveal"><h3>Lỗi cố ý gián tiếp</h3><p>Nhận thức rõ hành vi nguy hiểm, thấy trước hậu quả có thể xảy ra, tuy không mong muốn nhưng có ý thức để mặc cho hậu quả xảy ra.</p><div class="citation">Từ khóa: thấy trước + để mặc.</div></article>
+   <article class="card reveal"><h3>Lỗi vô ý do quá tự tin</h3><p>Thấy trước hành vi có thể gây hậu quả nguy hại nhưng cho rằng hậu quả sẽ không xảy ra hoặc có thể ngăn ngừa được.</p><div class="citation">Từ khóa: thấy trước + tin hậu quả không xảy ra / ngăn ngừa được.</div></article>
+   <article class="card reveal"><h3>Lỗi vô ý do cẩu thả</h3><p>Không thấy trước hành vi có thể gây hậu quả nguy hại, mặc dù phải thấy trước và có thể thấy trước hậu quả đó.</p><div class="citation">Từ khóa: không thấy trước + phải và có thể thấy trước.</div></article>
+  </div>
+  <article class="panel reveal" style="margin-top:18px"><h3>Trường hợp hỗn hợp lỗi</h3><p>Tồn tại đồng thời hai loại lỗi (cố ý và vô ý), chỉ xảy ra ở những cấu thành tội phạm tăng nặng của những tội phạm cố ý. Tình tiết tăng nặng trong cấu thành này là hậu quả và đối với hậu quả thì người phạm tội có lỗi vô ý.</p><div class="citation">Nguồn trong tài liệu: Điều 10, 11 BLHS 2015 sửa đổi, bổ sung 2025; Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt. <a href="https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Van-ban-hop-nhat-135-VBHN-VPQH-2025-Bo-luat-Hinh-su-672275.aspx" target="_blank" rel="noopener">Văn bản hợp nhất ↗</a> Cần đối chiếu văn bản gốc trước khi đăng.</div></article>
+ </div>
+</section>
+
+<section id="dong-co">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">04 · Động cơ và mục đích</div><h2>Hai khái niệm không nên nhầm lẫn</h2></div>
+  <div class="cards-grid">
+   <article class="card reveal"><h3>Động cơ phạm tội</h3><p>Là động lực bên trong thúc đẩy người phạm tội thực hiện tội phạm cố ý.</p><ul><li>Chỉ các tội phạm thực hiện với lỗi cố ý mới có động cơ phạm tội.</li><li>Tội phạm với lỗi vô ý chỉ có động cơ thực hiện hành vi (trừ một số trường hợp cụ thể phạm tội với lỗi vô ý do cẩu thả).</li><li>Có thể ảnh hưởng mức độ nguy hiểm và được phản ánh thành dấu hiệu định khung tăng nặng hoặc giảm nhẹ.</li></ul></article>
+   <article class="card reveal"><h3>Mục đích phạm tội</h3><p>Là kết quả trong ý thức chủ quan mà người phạm tội đặt ra và phải đạt được khi thực hiện hành vi phạm tội.</p><ul><li>Chỉ tội phạm với lỗi cố ý trực tiếp mới có mục đích phạm tội.</li><li>Với cố ý gián tiếp và các lỗi vô ý, chỉ có mục đích của hành vi.</li></ul></article>
+  </div>
+  <div class="citation reveal" style="margin-top:18px">Nguồn trong tài liệu: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div>
+ </div>
+</section>
+
+<section id="giai-doan" style="background:#F0E9DE">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">05 · Diễn tiến hành vi</div><h2>Các giai đoạn thực hiện tội phạm</h2><p>Chọn từng giai đoạn để xem nội dung tóm tắt. Đây là các khái niệm trong tài liệu học tập, không phải sơ đồ tố tụng hình sự.</p></div>
+  <div class="timeline" role="group" aria-label="Các giai đoạn thực hiện tội phạm">
+   <button class="stage-btn" data-stage="0" aria-pressed="true">Chuẩn bị phạm tội</button>
+   <button class="stage-btn" data-stage="1" aria-pressed="false">Phạm tội chưa đạt</button>
+   <button class="stage-btn" data-stage="2" aria-pressed="false">Phạm tội hoàn thành</button>
+   <button class="stage-btn" data-stage="3" aria-pressed="false">Tự ý nửa chừng chấm dứt</button>
+  </div>
+  <div class="step-detail reveal" id="stageDetail" aria-live="polite"><h3>Chuẩn bị phạm tội</h3><p>Là tìm kiếm, sửa soạn công cụ, phương tiện hoặc tạo ra những điều kiện khác để thực hiện tội phạm hoặc thành lập, tham gia nhóm tội phạm, trừ trường hợp thành lập hoặc tham gia nhóm tội phạm.</p><div class="citation">Căn cứ trong tài liệu: Điều 14 BLHS 2015 sửa đổi, bổ sung 2025; Giáo trình Đại học Đà Lạt.</div></div>
+  <div class="cards-grid" style="margin-top:18px">
+   <article class="card reveal"><h3>Chưa đạt chưa hoàn thành</h3><p>Người phạm tội vì nguyên nhân khách quan chưa thực hiện hết hành vi cho là cần thiết để gây ra hậu quả của tội phạm.</p><p><b>Ví dụ trong tài liệu:</b> Người phạm tội có ý định dùng dao đâm nhiều nhát vào ngực nạn nhân để tước đoạt sinh mạng, nhưng mới đâm được một nhát thì bị bắt giữ. Người đó không thực hiện hết hành vi khách quan của tội phạm.</p></article>
+   <article class="card reveal"><h3>Chưa đạt đã hoàn thành</h3><p>Người phạm tội đã thực hiện hết hành vi cho là cần thiết để gây ra hậu quả nhưng do nguyên nhân ngoài ý muốn, hậu quả vẫn không xảy ra. Theo tài liệu, trường hợp này chỉ có ở tội có cấu thành vật chất.</p><p><b>Ví dụ trong tài liệu:</b> A đâm B rất nhiều nhát, tin rằng B đã chết nên bỏ về; nhưng do được cứu chữa kịp thời nên B không chết. A tin hậu quả đã xảy ra nhưng thực tế hậu quả không xảy ra.</p></article>
+  </div>
+  <div class="citation reveal" style="margin-top:18px">Nguồn trong tài liệu: Điều 14, 15, 16 BLHS 2015 sửa đổi, bổ sung 2025 (<a href="https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Van-ban-hop-nhat-135-VBHN-VPQH-2025-Bo-luat-Hinh-su-672275.aspx" target="_blank" rel="noopener">văn bản hợp nhất ↗</a>); Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt.</div>
+ </div>
+</section>
+
+<section id="thuat-ngu">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">06 · Flashcards</div><h2>Thẻ ghi nhớ thuật ngữ</h2><p>Chọn thẻ để lật xem câu trả lời. Dùng nút điều hướng hoặc phím mũi tên để chuyển thẻ.</p></div>
+  <div class="flash-layout">
+   <div class="panel reveal"><h3>Tìm nhanh thuật ngữ</h3><input id="flashSearch" class="search-box" type="search" placeholder="Nhập từ khóa, ví dụ: cố ý trực tiếp..." aria-label="Tìm thuật ngữ"><p style="color:var(--muted);font-size:14px">Có 30 câu hỏi – đáp án được biên soạn từ phần Flashcard trong tài liệu Word.</p><div id="searchResults" aria-live="polite"></div></div>
+   <div class="reveal"><div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Thẻ ghi nhớ, bấm để lật"><div class="small" id="flashLabel">Câu hỏi · Bấm để lật</div><h3 id="flashTerm">Cấu thành tội phạm gồm bao nhiêu yếu tố cơ bản?</h3><p id="flashAnswer">Bấm hoặc nhấn Enter / Space để xem đáp án.</p></div><div class="flash-count" id="flashCount">1 / 30</div><div class="flash-controls"><button id="prevFlash">← Trước</button><button id="flipFlash">Lật thẻ</button><button id="nextFlash">Sau →</button><button id="shuffleFlash">Xáo trộn</button></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="quiz" style="background:#F0E9DE">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">07 · Kiểm tra kiến thức</div><h2>Quiz ôn tập Luật Hình sự</h2><p>10 câu trắc nghiệm chọn lọc từ phần Quiz trong tài liệu Word. Chọn đáp án để nhận phản hồi và giải thích ngay.</p></div>
+  <div class="quiz-card reveal">
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="quizCounter">Câu 1 / 10</strong><span id="quizScore" style="color:var(--wine);font-weight:700">Điểm: 0</span></div>
+   <div class="progress"><span id="quizProgress"></span></div>
+   <div class="question" id="quizQuestion"></div>
+   <div class="answers" id="quizAnswers"></div>
+   <div class="feedback" id="quizFeedback" hidden aria-live="polite"></div>
+   <div class="quiz-actions"><button id="restartQuiz" type="button">Làm lại</button><button id="nextQuestion" type="button" disabled>Câu tiếp theo →</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="nguon">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">08 · Tài liệu tham khảo</div><h2>Nguồn tham khảo</h2></div>
+  <div class="sources">
+   <article class="source-item reveal"><div class="source-num">01</div><div><h3>Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm</h3><p>Đại học Đà Lạt. Được tài liệu Word dẫn làm nguồn cho cấu thành tội phạm, động cơ – mục đích và các giai đoạn thực hiện tội phạm.</p></div></article>
+   <article class="source-item reveal"><div class="source-num">02</div><div><h3>Bộ luật Hình sự 2015, sửa đổi, bổ sung 2025 – Văn bản hợp nhất 135/VBHN-VPQH-2025</h3><p>Tài liệu Word viện dẫn Điều 10, 11, 14, 15, 16. Cần kiểm tra nội dung, hiệu lực và cách ghi số hiệu theo văn bản gốc.</p><p><a href="https://thuvienphapluat.vn/van-ban/Trach-nhiem-hinh-su/Van-ban-hop-nhat-135-VBHN-VPQH-2025-Bo-luat-Hinh-su-672275.aspx" target="_blank" rel="noopener">Mở liên kết văn bản được tài liệu cung cấp ↗</a></p></div></article>
+  </div>
+  <div class="notice" style="margin-top:18px">Ngày truy cập nguồn và ngày đối chiếu pháp luật: [CẦN BỔ SUNG]. Không xem website này là nguồn thay thế văn bản pháp luật chính thức.</div>
+ </div>
+</section>
+
+<!-- CHỖ CẦN SỬA: email liên hệ (đổi ở 3 nơi: nút bên dưới, dòng chữ trong đoạn văn, và chân trang) -->
+<section id="lien-he" style="padding-top:0">
+ <div class="container">
+  <div class="contact reveal"><div><div class="eyebrow">Trao đổi học thuật</div><h2>Góp ý cho nội dung học tập</h2><p>Email liên hệ: <a class="mail-link" href="mailto:2513095@dlu.edu.vn?subject=G%C3%B3p%20%C3%BD%20v%E1%BB%81%20website">2513095@dlu.edu.vn</a>. Chúng tôi là sinh viên, không tư vấn pháp lý cho từng vụ việc và không nhận thông tin vụ việc cá nhân. Vui lòng không gửi hồ sơ vụ việc hoặc dữ liệu cá nhân nhạy cảm; bạn có thể góp ý nội dung hoặc báo lỗi trích dẫn.</p></div><div class="contact-actions"><a class="btn btn-primary" href="mailto:2513095@dlu.edu.vn?subject=G%C3%B3p%20%C3%BD%20v%E1%BB%81%20website">✉ Gửi email góp ý</a><a class="btn btn-outline" href="#nguon">Xem tài liệu đã dùng</a></div></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="container">
+  <div class="footer-grid"><div><strong>ÔN TẬP LUẬT HÌNH SỰ</strong><p>Website học tập và nghiên cứu dành cho sinh viên.</p></div><div><strong>Thông tin nhóm</strong><p>Nhóm: Phòng chống tội phạm · Lớp: HSK49<br>Email: <a class="mail-link" href="mailto:2513095@dlu.edu.vn?subject=G%C3%B3p%20%C3%BD%20v%E1%BB%81%20website">2513095@dlu.edu.vn</a></p></div></div>
+  <div class="disclaimer">Nội dung trên website này được biên soạn cho mục đích học tập và nghiên cứu của sinh viên, không phải là tư vấn pháp lý và không thay thế ý kiến của luật sư hay cơ quan có thẩm quyền. Quy định pháp luật có thể thay đổi; vui lòng đối chiếu với văn bản chính thức. Các tình huống nêu trong website là tình huống giả định, mọi sự trùng hợp (nếu có) là ngẫu nhiên.<br><br>Mã nguồn website được tạo với sự hỗ trợ của AI. Nội dung pháp lý do nhóm tác giả biên soạn và đối chiếu với nguồn chính thức.</div>
+ </div>
+</footer>
+<script>
+// ================== KHU VỰC DỮ LIỆU CÓ THỂ CHỈNH SỬA ==================
+// Thẻ flashcard: nội dung được rút từ 30 câu trong file Word.
+const flashcards = [
+["Cấu thành tội phạm gồm bao nhiêu yếu tố cơ bản?","4 yếu tố: chủ thể, khách thể, mặt chủ quan và mặt khách quan."],
+["Chủ thể của tội phạm được định nghĩa là gì?","Là con người cụ thể có năng lực trách nhiệm hình sự và đạt đến độ tuổi luật định đã thực hiện hành vi phạm tội."],
+["Từ đủ bao nhiêu tuổi có thể phải chịu trách nhiệm hình sự về mọi tội phạm?","Từ đủ 16 tuổi trở lên."],
+["Điều gì xảy ra nếu hành vi phạm tội không có chủ thể?","Không có chủ thể thì không có tội phạm."],
+["Khách thể của tội phạm là gì?","Là những quan hệ xã hội bị tội phạm xâm hại hoặc đe dọa gây thiệt hại, được Luật hình sự bảo vệ."],
+["Mặt chủ quan bao gồm yếu tố tâm lý nào?","Lỗi, động cơ phạm tội và mục đích phạm tội."],
+["Yếu tố tâm lý bắt buộc trong mặt chủ quan là gì?","Lỗi."],
+["Lỗi cố ý trực tiếp được định nghĩa như thế nào?","Người phạm tội nhận thức rõ hành vi nguy hiểm, thấy trước hậu quả và mong muốn hậu quả xảy ra."],
+["Lỗi cố ý gián tiếp được định nghĩa như thế nào?","Người phạm tội nhận thức rõ hành vi nguy hiểm, thấy trước hậu quả có thể xảy ra, không mong muốn nhưng để mặc cho hậu quả xảy ra."],
+["Khác biệt về ý chí giữa cố ý trực tiếp và cố ý gián tiếp?","Cố ý trực tiếp: mong muốn hậu quả xảy ra. Cố ý gián tiếp: không mong muốn nhưng để mặc hậu quả xảy ra."],
+["Lỗi vô ý do quá tự tin là gì?","Thấy trước hành vi có thể gây hậu quả nguy hại nhưng cho rằng hậu quả sẽ không xảy ra hoặc có thể ngăn ngừa được."],
+["Vì sao người có lỗi vô ý do quá tự tin vẫn thực hiện hành vi?","Vì họ cho rằng hậu quả nguy hại sẽ không xảy ra hoặc có thể ngăn ngừa được."],
+["Lỗi vô ý do cẩu thả là gì?","Không thấy trước hành vi có thể gây hậu quả nguy hại, mặc dù phải thấy trước và có thể thấy trước hậu quả đó."],
+["Khác biệt về khả năng thấy trước giữa quá tự tin và cẩu thả?","Quá tự tin: đã thấy trước nhưng tin hậu quả không xảy ra. Cẩu thả: không thấy trước dù phải và có thể thấy trước."],
+["Trường hợp hỗn hợp lỗi trong hình sự là gì?","Đồng thời tồn tại hai loại lỗi (cố ý và vô ý) trong cấu thành tội phạm tăng nặng của một tội phạm cố ý."],
+["Động cơ phạm tội là gì?","Là động lực bên trong thúc đẩy người phạm tội thực hiện tội phạm cố ý."],
+["Động cơ phạm tội xuất hiện ở loại lỗi nào?","Tội phạm thực hiện với lỗi cố ý."],
+["Với tội phạm do lỗi vô ý, động cơ tồn tại dưới dạng nào?","Chỉ có động cơ thực hiện hành vi, không phải động cơ phạm tội."],
+["Động cơ phạm tội có ý nghĩa gì trong cấu thành tăng nặng hoặc giảm nhẹ?","Có thể làm thay đổi mức độ nguy hiểm của hành vi và được phản ánh thành dấu hiệu định khung tăng nặng hoặc giảm nhẹ."],
+["Mục đích phạm tội là gì?","Là kết quả trong ý thức chủ quan mà người phạm tội đặt ra và phải đạt được khi thực hiện hành vi phạm tội."],
+["Vì sao lỗi cố ý gián tiếp hoặc lỗi vô ý không có mục đích phạm tội?","Vì người phạm tội không mong muốn hậu quả xảy ra; ở các hình thức lỗi đó chỉ có mục đích của hành vi."],
+["Chuẩn bị phạm tội bao gồm hành vi nào?","Tìm kiếm, sửa soạn công cụ, phương tiện hoặc tạo điều kiện khác để thực hiện tội phạm; hoặc thành lập, tham gia nhóm tội phạm."],
+["Phạm tội chưa đạt là gì?","Là cố ý thực hiện tội phạm nhưng không thực hiện được đến cùng vì nguyên nhân ngoài ý muốn của người phạm tội."],
+["Phạm tội chưa đạt chưa hoàn thành là gì?","Vì nguyên nhân khách quan, người phạm tội chưa thực hiện hết hành vi cho là cần thiết để gây ra hậu quả."],
+["Phạm tội chưa đạt đã hoàn thành là gì?","Đã thực hiện hết hành vi cho là cần thiết để gây hậu quả nhưng do nguyên nhân ngoài ý muốn, hậu quả vẫn không xảy ra."],
+["Chưa đạt đã hoàn thành chỉ xuất hiện ở loại cấu thành nào?","Các tội có cấu thành vật chất; không có ở tội có cấu thành hình thức."],
+["Khi nào tội phạm được coi là hoàn thành?","Khi hành vi phạm tội đã thỏa mãn hết các dấu hiệu được mô tả trong cấu thành tội phạm."],
+["Tội phạm hoàn thành có phụ thuộc vào việc đạt mục đích hay không?","Không. Chỉ cần thực hiện hết hành vi khách quan được mô tả trong cấu thành tội phạm."],
+["Tự ý nửa chừng chấm dứt việc phạm tội là gì?","Là tự mình không thực hiện tội phạm đến cùng, tuy không có gì ngăn cản."],
+["Điều kiện cốt lõi của tự ý nửa chừng chấm dứt là gì?","Việc dừng phạm tội xuất phát từ sự tự nguyện của bản thân khi không có cản trở hay nguyên nhân khách quan."]
+];
+const stages = [
+{title:"Chuẩn bị phạm tội",text:"Là tìm kiếm, sửa soạn công cụ, phương tiện hoặc tạo ra những điều kiện khác để thực hiện tội phạm hoặc thành lập, tham gia nhóm tội phạm, trừ trường hợp thành lập hoặc tham gia nhóm tội phạm.",cite:"Căn cứ trong tài liệu: Điều 14 BLHS 2015 sửa đổi, bổ sung 2025; Giáo trình Đại học Đà Lạt."},
+{title:"Phạm tội chưa đạt",text:"Là cố ý thực hiện tội phạm nhưng không thực hiện được đến cùng vì ngoài ý muốn của người phạm tội. Có thể phân biệt chưa đạt chưa hoàn thành và chưa đạt đã hoàn thành (xem hai thẻ bên dưới, kèm ví dụ).",cite:"Căn cứ trong tài liệu: Điều 15 BLHS 2015 sửa đổi, bổ sung 2025; Giáo trình Đại học Đà Lạt."},
+{title:"Phạm tội hoàn thành",text:"Một tội phạm được coi là hoàn thành nếu hành vi đã thỏa mãn hết các dấu hiệu được mô tả trong cấu thành tội phạm. Việc hoàn thành không phụ thuộc mục đích của người phạm tội đã đạt được hay chưa.",cite:"Căn cứ học thuật: Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt."},
+{title:"Tự ý nửa chừng chấm dứt việc phạm tội",text:"Là tự mình không thực hiện tội phạm đến cùng, tuy không có gì ngăn cản.",cite:"Căn cứ trong tài liệu: Điều 16 BLHS 2015 sửa đổi, bổ sung 2025; Giáo trình Đại học Đà Lạt."}
+];
+// 10 câu hỏi quiz được chọn từ bộ 10 câu trong file Word.
+const quizData = [
+{q:"A nhận thức hành vi có thể gây hậu quả nguy hại nhưng tin rằng với kỹ năng của mình hậu quả sẽ không xảy ra và có thể ngăn ngừa được. Nếu hậu quả vẫn xảy ra, dạng lỗi phù hợp nhất là:",a:["Vô ý vì quá tự tin.", "Vô ý do cẩu thả.", "Không có lỗi trong mọi trường hợp.", "Cố ý gián tiếp."],correct:0,why:"A thấy trước hành vi của mình có thể gây ra hậu quả nguy hại cho xã hội nhưng tự tin cho rằng hậu quả đó sẽ không xảy ra hoặc có thể ngăn ngừa được, vẫn tiếp tục thực hiện hành vi và hậu quả vẫn xảy ra. Đây là lỗi vô ý do quá tự tin.",cite:"Điều 11 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"A đã thực hiện xong tội phạm theo cấu thành, sau đó hối hận và tự nguyện khắc phục toàn bộ hậu quả. Việc khắc phục này:",a:["Luôn chuyển tội phạm hoàn thành thành phạm tội chưa đạt.", "Đương nhiên làm mất tính tội phạm của hành vi.", "Đương nhiên miễn trách nhiệm hình sự.", "Không làm hành vi trở thành tự ý nửa chừng chấm dứt vì tội phạm đã hoàn thành; nhưng có thể có ý nghĩa về trách nhiệm hình sự, giảm nhẹ hoặc các chế định khác nếu đủ điều kiện."],correct:3,why:"Việc hối hận và tự nguyện khắc phục xảy ra sau khi tội phạm đã được thực hiện xong theo cấu thành, nên không được xem là tự ý nửa chừng chấm dứt việc phạm tội. Hành vi này chỉ được xem xét là tình tiết có thể giảm nhẹ nếu đủ điều kiện.",cite:"Điều 16 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"A muốn gây thương tích nhẹ cho B nhưng sử dụng phương tiện mà A biết có khả năng gây chết người và vẫn để mặc khả năng B chết. B chết. Lỗi đối với hậu quả chết người gần nhất với:",a:["Không có lỗi vì mục đích ban đầu chỉ là gây thương tích.", "Cố ý gián tiếp.", "Vô ý do cẩu thả.", "Vô ý vì quá tự tin trong mọi trường hợp."],correct:1,why:"A nhận thức rõ hành vi của mình nguy hiểm cho xã hội, thấy trước hậu quả có thể xảy ra, tuy không mong muốn nhưng vẫn có ý thức để mặc cho hậu quả xảy ra. Hành vi của A đáp ứng điều kiện của lỗi cố ý gián tiếp.",cite:"Điều 10 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"Một hành vi đồng thời làm thiệt hại hai quan hệ xã hội được luật hình sự bảo vệ, trong đó một quan hệ quyết định bản chất pháp lý của tội danh. Quan hệ quyết định bản chất đó thường được gọi là:",a:["Khách thể trực tiếp chủ yếu của tội phạm trong cách phân tích lý luận.", "Mặt chủ quan của tội phạm.", "Chủ thể đặc biệt của tội phạm.", "Đối tượng tác động duy nhất của tội phạm."],correct:0,why:"Khách thể là những quan hệ xã hội bị tội phạm xâm hại hoặc đe dọa gây thiệt hại.",cite:"Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt (theo tài liệu Word)."},
+{q:"A cố ý gây thương tích cho B; hậu quả chết người xảy ra ngoài mong muốn nhưng A có lỗi vô ý đối với hậu quả chết người. Theo lý luận về hỗn hợp lỗi, trường hợp này có thể được phân tích là:",a:["Hỗn hợp lỗi khi cấu thành tăng nặng của tội cố ý lấy hậu quả nặng hơn làm tình tiết định khung và người phạm tội có lỗi vô ý đối với hậu quả đó.", "Hai tội phạm độc lập bắt buộc trong mọi trường hợp.", "Chỉ có lỗi cố ý trực tiếp đối với mọi hậu quả phát sinh.", "Không có lỗi vì hai dạng lỗi không thể cùng tồn tại."],correct:0,why:"Hỗn hợp lỗi là trường hợp tồn tại đồng thời hai loại lỗi (cố ý và vô ý), chỉ xảy ra ở cấu thành tăng nặng của tội phạm cố ý. Tình tiết tăng nặng là hậu quả, và đối với hậu quả này người phạm tội có lỗi vô ý.",cite:"Điều 10, 11 BLHS 2015 sửa đổi, bổ sung 2025; Giáo trình Đại học Đà Lạt (theo tài liệu Word)."},
+{q:"A đã hoàn thành toàn bộ hành vi mà A cho là cần thiết để gây hậu quả nhưng hậu quả không xảy ra do nguyên nhân khách quan. Theo lý luận, đây thường được gọi là:",a:["Phạm tội chưa đạt đã hoàn thành.", "Chuẩn bị phạm tội.", "Tự ý nửa chừng chấm dứt.", "Phạm tội chưa đạt chưa hoàn thành."],correct:0,why:"Phạm tội chưa đạt đã hoàn thành là trường hợp người phạm tội đã thực hiện hết hành vi cho là cần thiết để gây ra hậu quả, nhưng do nguyên nhân ngoài ý muốn nên hậu quả vẫn không xảy ra.",cite:"Điều 15 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"A biết hành vi của mình chắc chắn làm B chết và mong B chết. Hình thức lỗi đối với hậu quả chết người là:",a:["Cố ý trực tiếp.", "Vô ý vì quá tự tin.", "Vô ý do cẩu thả.", "Cố ý gián tiếp."],correct:0,why:"Lỗi cố ý trực tiếp là người phạm tội nhận thức rõ hành vi của mình nguy hiểm cho xã hội, thấy trước hậu quả của hành vi đó và mong muốn hậu quả xảy ra.",cite:"Điều 10 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"Điểm phân biệt cơ bản giữa chuẩn bị phạm tội và phạm tội chưa đạt là:",a:["Chuẩn bị chỉ có ở tội vô ý, chưa đạt chỉ có ở tội cố ý.", "Ở phạm tội chưa đạt, người phạm tội đã bắt đầu thực hiện hành vi trực tiếp xâm hại khách thể theo cấu thành; ở chuẩn bị, họ mới tạo điều kiện cho việc thực hiện tội phạm.", "Chuẩn bị luôn gây hậu quả, còn chưa đạt không gây hậu quả.", "Chưa đạt luôn được miễn trách nhiệm hình sự."],correct:1,why:"Chuẩn bị phạm tội là tìm kiếm, sửa soạn công cụ, phương tiện hoặc tạo ra điều kiện khác để thực hiện tội phạm. Phạm tội chưa đạt là cố ý thực hiện tội phạm nhưng không thực hiện được đến cùng vì ngoài ý muốn của người phạm tội.",cite:"Điều 14, 15 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"Chuẩn bị phạm tội có phải luôn bị truy cứu trách nhiệm hình sự không?",a:["Có; mọi hành vi chuẩn bị tội cố ý đều bị truy cứu.", "Không; chỉ những trường hợp chuẩn bị các tội mà BLHS quy định mới phải chịu trách nhiệm hình sự.", "Có; nhưng chỉ khi người chuẩn bị đủ 18 tuổi.", "Không; pháp luật Việt Nam không bao giờ truy cứu giai đoạn chuẩn bị."],correct:1,why:"Chuẩn bị phạm tội là tìm kiếm, sửa soạn công cụ, phương tiện hoặc tạo ra điều kiện khác để thực hiện tội phạm. Chỉ những trường hợp chuẩn bị các tội mà BLHS quy định mới phải chịu trách nhiệm hình sự.",cite:"Điều 14 BLHS 2015 sửa đổi, bổ sung 2025 (theo tài liệu Word)."},
+{q:"Động cơ phạm tội được hiểu đúng nhất là:",a:["Động lực bên trong thúc đẩy người phạm tội thực hiện tội phạm cố ý.", "Mọi nguyên nhân xã hội dẫn đến tội phạm.", "Kết quả cuối cùng mà điều luật buộc phải xảy ra.", "Thái độ của người phạm tội sau khi tội phạm hoàn thành."],correct:0,why:"Động cơ phạm tội là động lực bên trong thúc đẩy người phạm tội thực hiện tội phạm cố ý.",cite:"Giáo trình Những vấn đề chung về Luật hình sự và Tội phạm – Đại học Đà Lạt (theo tài liệu Word)."}
+];
+// ================== HẾT KHU VỰC DỮ LIỆU ==================
+
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰';});
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+const revealObserver=new IntersectionObserver(entries=>{let n=0;entries.forEach(e=>{if(e.isIntersecting){const t=e.target;t.style.setProperty('--d',Math.min(n++,5)*60+'ms');t.classList.add('visible');setTimeout(()=>t.style.removeProperty('--d'),900);revealObserver.unobserve(t);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+const sectionObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-25% 0px -65% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>sectionObserver.observe(s));
+
+document.querySelectorAll('.details').forEach(d=>d.addEventListener('toggle',()=>d.closest('.card').classList.toggle('detail-open',d.open)));
+document.querySelectorAll('.stage-btn').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.stage),s=stages[i];document.querySelectorAll('.stage-btn').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.getElementById('stageDetail').innerHTML=`<h3>${s.title}</h3><p>${s.text}</p><div class="citation">${s.cite}</div>`;}));
+
+let flashIndex=0,flipped=false,flashOrder=flashcards.map((_,i)=>i);
+const flashTerm=document.getElementById('flashTerm'),flashAnswer=document.getElementById('flashAnswer'),flashLabel=document.getElementById('flashLabel'),flashCount=document.getElementById('flashCount');
+function renderFlash(){const item=flashcards[flashOrder[flashIndex]];flashTerm.textContent=flipped?'Đáp án':item[0];flashAnswer.textContent=flipped?item[1]:'Bấm hoặc nhấn Enter / Space để xem đáp án.';flashLabel.textContent=flipped?'Mặt sau · Đáp án':'Mặt trước · Câu hỏi';flashCount.textContent=`${flashIndex+1} / ${flashOrder.length}`;}
+function flip(){flipped=!flipped;const card=document.getElementById('flashcard');card.classList.remove('is-flipping');void card.offsetWidth;card.classList.add('is-flipping');setTimeout(renderFlash,130);}
+document.getElementById('flashcard').addEventListener('click',flip);
+document.getElementById('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}if(e.key==='ArrowRight')moveFlash(1);if(e.key==='ArrowLeft')moveFlash(-1)});
+function moveFlash(d){flashIndex=(flashIndex+d+flashOrder.length)%flashOrder.length;flipped=false;renderFlash()}
+document.getElementById('prevFlash').onclick=()=>moveFlash(-1);
+document.getElementById('nextFlash').onclick=()=>moveFlash(1);
+document.getElementById('flipFlash').onclick=flip;
+document.getElementById('shuffleFlash').onclick=()=>{flashOrder.sort(()=>Math.random()-.5);flashIndex=0;flipped=false;renderFlash()};
+document.getElementById('flashSearch').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('vi');const matches=flashcards.map((x,i)=>({x,i})).filter(o=>o.x[0].toLocaleLowerCase('vi').includes(q)||o.x[1].toLocaleLowerCase('vi').includes(q));document.getElementById('searchResults').innerHTML=matches.slice(0,8).map(o=>`<button type="button" class="answer" data-card="${o.i}">${o.x[0]}</button>`).join('')||'<p style="color:#687386;font-size:14px">Không tìm thấy thuật ngữ phù hợp.</p>';document.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{flashOrder=flashcards.map((_,i)=>i);flashIndex=flashOrder.indexOf(Number(b.dataset.card));flipped=false;renderFlash();document.getElementById('flashcard').scrollIntoView({behavior:'smooth',block:'center'});});});
+renderFlash();
+
+let quizIndex=0,score=0,answered=false;
+const qEl=document.getElementById('quizQuestion'),aEl=document.getElementById('quizAnswers'),fEl=document.getElementById('quizFeedback'),nextBtn=document.getElementById('nextQuestion');
+function renderQuiz(){const q=quizData[quizIndex];answered=false;document.getElementById('quizCounter').textContent=`Câu ${quizIndex+1} / ${quizData.length}`;document.getElementById('quizScore').textContent=`Điểm: ${score}`;document.getElementById('quizProgress').style.width=`${quizIndex/quizData.length*100}%`;qEl.textContent=q.q;fEl.hidden=true;nextBtn.disabled=true;nextBtn.textContent=quizIndex===quizData.length-1?'Xem kết quả':'Câu tiếp theo →';aEl.innerHTML='';q.a.forEach((ans,i)=>{const b=document.createElement('button');b.className='answer';b.type='button';b.innerHTML=`<b>${String.fromCharCode(65+i)}.</b><span>${ans}</span>`;b.addEventListener('click',()=>chooseAnswer(i));aEl.appendChild(b);});}
+function chooseAnswer(i){if(answered)return;answered=true;const q=quizData[quizIndex],buttons=[...aEl.children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('correct');if(j===i&&i!==q.correct)b.classList.add('wrong')});if(i===q.correct)score++;document.getElementById('quizScore').textContent=`Điểm: ${score}`;fEl.hidden=false;fEl.innerHTML=`<strong>${i===q.correct?'Chính xác!':'Chưa chính xác.'}</strong><p>${q.why}</p><small>${q.cite}</small>`;nextBtn.disabled=false;}
+nextBtn.addEventListener('click',()=>{if(!answered)return;if(quizIndex<quizData.length-1){quizIndex++;renderQuiz()}else{document.getElementById('quizProgress').style.width='100%';qEl.textContent=`Bạn hoàn thành bài quiz với ${score}/${quizData.length} câu đúng.`;aEl.innerHTML='<p>Hãy xem lại các thẻ ghi nhớ và thử lại để củng cố kiến thức.</p>';fEl.hidden=true;nextBtn.disabled=true;nextBtn.textContent='Đã hoàn thành';}});
+document.getElementById('restartQuiz').addEventListener('click',()=>{quizIndex=0;score=0;renderQuiz()});
+renderQuiz();
+</script>
+<script>
+
+// 3D tilt: chỉ kích hoạt trên thiết bị có chuột, tự tắt khi giảm chuyển động.
+(() => {
+ const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (!finePointer || reduceMotion) return;
+
+ const selectors = [
+  '.card','.panel','.stat','.study-tip','.study-strip-heading',
+  '.flashcard','.quiz-card','.source-item','.step-detail',
+  '.element-card','.accordion-item','.feature-card'
+ ];
+ const nodes = [...new Set(selectors.flatMap(s => [...document.querySelectorAll(s)]))];
+
+ nodes.forEach(el => {
+  if (el.dataset.tiltReady === '1') return;
+  el.dataset.tiltReady = '1';
+  el.classList.add('tilt-3d');
+  el.addEventListener('pointermove', e => {
+   const r = el.getBoundingClientRect();
+   const x = (e.clientX - r.left) / r.width;
+   const y = (e.clientY - r.top) / r.height;
+   const rx = (0.5 - y) * 3.5;
+   const ry = (x - 0.5) * 4.5;
+   el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+   el.style.setProperty('--shine-x', `${x*100}%`);
+   el.style.setProperty('--shine-y', `${y*100}%`);
+  });
+  el.addEventListener('pointerleave', () => {
+   el.style.transform = '';
+  });
+ });
+})();
+
+</script>
+</body>
+</html>
